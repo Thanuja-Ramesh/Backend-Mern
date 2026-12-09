@@ -49,6 +49,7 @@ const computedValue=useMemo(()=>{
 
   return (
    <>
+   
    <div>
     <input type="text" placeholder="Search..." onChange={(e)=>setSearch(e.target.value)} />
    </div>
@@ -62,29 +63,23 @@ const computedValue=useMemo(()=>{
 
    </select>
 
-   
+   {loading?(<p>Loading products...</p>):computedValue.length===0?(<p>No Products Found</p>):
    <div>
     
-    {
-        loading ? (
-    <h2>Loading...</h2>
-) : computedValue.length === 0 ? (
-    <h2>No products found</h2>
-) : (
-    computedValue.map((e) => (
-        <div key={e.id}>
+    {computedValue.map((e,i)=>(
+        <div key={i}>
             <h2>{e.title}</h2>
-            <h4>{e.category}</h4>
-            <p>{e.price}</p>
+            <p>{e.category}</p>
+
         </div>
     ))
-)
+
     }
 
    </div>
    
    
-   
+   }
    </>
   )
 }
