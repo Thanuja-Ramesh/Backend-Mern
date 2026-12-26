@@ -49,3 +49,27 @@ export const gettingDatas = async (req,res)=>{
 
 
 }
+
+export const getByIdDatas=async(req,res)=>{
+
+    try{
+
+        const {userid} = req.params
+
+        const getone = await crudModel.findById(userid)
+
+        res.status(200).json({getone})
+
+
+
+    }catch (error) {
+
+      console.log('error',error);
+
+       res.status(500).json({msg:error.message})
+        
+      }
+
+
+
+}
