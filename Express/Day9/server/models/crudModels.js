@@ -9,6 +9,6 @@ const crudSchema=new mongoose.Schema({
 
 },{timestamps:true})
 
-const crudModel = mongoose.model("dbdatas",crudSchema)
+const crudModel = mongoose.model("crudopes",crudSchema)
 
 export default crudModel

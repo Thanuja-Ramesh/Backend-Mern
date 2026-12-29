@@ -37,3 +37,18 @@ export const taskAdd = async (req,res) => {
     }
 
 }
+
+export const gettask=async(req,res)=>{
+
+    try {
+        const getdata=await crudModel.find()
+        
+    } catch (error) {
+            console.log('Error',error);
+
+        res.status(500).json({msg:error.message})
+        
+  
+        
+    }
+}
